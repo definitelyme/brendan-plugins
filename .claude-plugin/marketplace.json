@@ -1,0 +1,67 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "brendan-plugins",
+  "description": "Brendan Ejike's personal plugin marketplace: video-use, agent-reach, watermarks-remover and watch (claude-video).",
+  "owner": {
+    "name": "Brendan Ejike"
+  },
+  "plugins": [
+    {
+      "name": "video-use",
+      "displayName": "Video Use",
+      "description": "Edit raw footage by conversation: word-level ElevenLabs Scribe transcripts, filler/dead-air cuts, colour grade, burned subtitles, animated overlays, ffmpeg render with a self-eval loop. Needs ffmpeg and an ELEVENLABS_API_KEY. Includes the manim-video skill.",
+      "author": {
+        "name": "Browser Use"
+      },
+      "homepage": "https://github.com/browser-use/video-use",
+      "repository": "https://github.com/browser-use/video-use",
+      "license": "MIT",
+      "category": "video",
+      "keywords": [
+        "video",
+        "editing",
+        "ffmpeg",
+        "subtitles",
+        "elevenlabs",
+        "manim"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "browser-use/video-use",
+        "sha": "43cfc566833548093455c9d4a46bd69913b7e552"
+      },
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "agent-reach",
+      "source": "./plugins/agent-reach",
+      "description": "Read-only internet access for the agent: search and read Twitter/X, Reddit, YouTube (subtitles, transcripts), Bilibili, Xiaohongshu, GitHub, V2EX, Xueqiu quotes, LinkedIn/Boss jobs, Instagram, Facebook and Xiaoyuzhou podcasts through one agent-reach CLI. Needs the agent-reach CLI (installed with uv) on this machine.",
+      "category": "research"
+    },
+    {
+      "name": "watermarks-remover",
+      "source": {
+        "source": "github",
+        "repo": "guillaumemeyer/watermarks-remover",
+        "sha": "43f0c346102901656e83c06464a71931b5812687"
+      },
+      "description": "Audit and remove AI provenance marks: invisible Unicode, statistical text watermarks (rewrite), and C2PA/EXIF/XMP metadata. Skills: clean-user-facing-text (self-contained) and remove-ai-marks (needs the repo's local HTTP service). PostToolUse hook reports marks in files Claude writes.",
+      "category": "content",
+      "homepage": "https://github.com/guillaumemeyer/watermarks-remover"
+    },
+    {
+      "name": "watch",
+      "source": {
+        "source": "github",
+        "repo": "bradautomates/claude-video",
+        "sha": "03ceb42f7fa2c4439aca01752118044baabffb8f"
+      },
+      "description": "Watch a video (URL or local file): yt-dlp download, ffmpeg frames, captions or Whisper transcript, or Gemini's video model with a key. From bradautomates/claude-video.",
+      "category": "productivity",
+      "homepage": "https://github.com/bradautomates/claude-video"
+    }
+  ]
+}

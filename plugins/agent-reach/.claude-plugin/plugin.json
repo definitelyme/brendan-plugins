@@ -1,0 +1,23 @@
+{
+  "name": "agent-reach",
+  "displayName": "Agent Reach",
+  "version": "1.6.2",
+  "description": "Read-only internet access for the agent: search and read Twitter/X, Reddit, YouTube (subtitles, transcripts), Bilibili, Xiaohongshu, GitHub, V2EX, Xueqiu quotes, LinkedIn/Boss jobs, Instagram, Facebook and Xiaoyuzhou podcasts through one agent-reach CLI. Needs the agent-reach CLI (installed with uv) on this machine.",
+  "author": {
+    "name": "Neo Reid",
+    "url": "https://github.com/Panniantong"
+  },
+  "homepage": "https://github.com/Panniantong/Agent-Reach",
+  "repository": "https://github.com/Panniantong/Agent-Reach",
+  "license": "MIT",
+  "keywords": [
+    "search",
+    "web",
+    "twitter",
+    "reddit",
+    "youtube",
+    "xiaohongshu",
+    "bilibili",
+    "scraping"
+  ]
+}
