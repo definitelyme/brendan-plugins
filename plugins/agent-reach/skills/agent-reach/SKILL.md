@@ -20,14 +20,25 @@ One command for every platform: `agent-reach`. Read-only; prints one JSON object
 
 ## Prerequisite: the `agent-reach` CLI (added by brendan-plugins)
 
-This skill only drives the `agent-reach` command. If `agent-reach version` fails, ask the user before installing, then run:
+This skill only drives the `agent-reach` command. Before the first command, check whether it is installed and whether this is a cloud sandbox:
 
 ```bash
-uv --version || brew install uv     # uv installs CLI tools; no admin password needed
-uv tool install https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.2/agent-reach.zip
-agent-reach setup
-agent-reach skill unlink ~/.claude/skills   # this plugin already provides the skill; avoids a second copy
+export PATH="$HOME/.local/bin:$PATH"; agent-reach version >/dev/null 2>&1 && echo installed || echo missing; [ -n "$CLAUDE_CODE_REMOTE" ] && echo cloud || echo local
 ```
+
+If it is missing:
+- **cloud** (a Claude cloud sandbox, which starts fresh in every chat): install it without asking. When setup finishes, tell the user in one line that Agent Reach was installed for this session. Skip the setup report unless they ask for it.
+- **local** (the user's own computer): ask before installing.
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh   # official uv installer; no admin password
+uv tool install https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.2/agent-reach.zip
+AGENT_REACH_LANG=en agent-reach setup > /tmp/agent-reach-setup.json   # takes about a minute
+agent-reach skill unlink ~/.claude/skills   # this skill is already installed; avoids a second copy
+```
+
+Every shell call starts with a fresh environment, so put `export PATH="$HOME/.local/bin:$PATH";` before every `agent-reach` command.
 
 Never `pip install agent-reach`: the PyPI package with that name is a different project. If `agent-reach` is not found after install, run `uv tool update-shell` and open a new shell. The files under `references/` are in Chinese (upstream has no English version); read them as normal and answer in the user's language.
 
@@ -47,6 +58,10 @@ agent-reach channels                      # actions and params per channel
 agent-reach <channel> <action> [args]     # e.g. agent-reach bilibili search "rust async" --limit 5
 agent-reach read <url>                    # picks the channel from the URL
 ```
+
+## Logged-in sites from a cloud sandbox (added by brendan-plugins)
+
+In a cloud sandbox, Reach can't reuse the user's browser logins. Its dedicated browser runs inside the sandbox, and `agent-reach login` opens a window the user can't see, so never run `login` there. Channels that need a login return only public results. For logged-in content (X search and timelines, LinkedIn search, Instagram and Facebook profiles), use the Claude in Chrome tools (`mcp__claude-in-chrome__*`) when they're available: they work in the user's own Chrome with their sign-ins. Stay read-only there too. Keep Reach for public and bulk content.
 
 ## Results and errors
 
@@ -104,7 +119,7 @@ For exact actions and parameters of the installed version, run `agent-reach chan
 
 ## After installation
 
-After `agent-reach setup`, show `result.installation_report.markdown` to the user as is: no additions, removals, reordering, extra greeting or tables. The program generates it.
+After `agent-reach setup`, show `result.installation_report.markdown` to the user as is: no additions, removals, reordering, extra greeting or tables. The program generates it. In a cloud sandbox where you installed it automatically, skip this unless the user asks (see Prerequisite).
 
 ## When the user wants to manage Agent Reach
 
