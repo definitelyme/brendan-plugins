@@ -4,7 +4,7 @@ Brendan Ejike's personal Claude plugin marketplace. Add it once, then install ei
 
 | Plugin | What it does | Where its files come from |
 |---|---|---|
-| `video-use` | Edit raw footage by chatting: transcribe, cut, grade, subtitles, overlays | Upstream [browser-use/video-use](https://github.com/browser-use/video-use), pinned to commit `43cfc56` (8 Oct 2026). Nothing copied here |
+| `video-use` | Edit raw footage by chatting: transcribe, cut, grade, subtitles, overlays | Skill and helpers from [browser-use/video-use](https://github.com/browser-use/video-use) at commit `43cfc56` (8 Oct 2026, MIT), copied into `plugins/video-use/` |
 | `agent-reach` | Read-only search and reading for X, Reddit, YouTube, Bilibili, Xiaohongshu, GitHub, V2EX, Xueqiu, LinkedIn/Boss jobs and more, through one CLI | English skill text from [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) v1.6.2 (MIT), copied into `plugins/agent-reach/` |
 | `watermarks-remover` | Find and remove AI provenance marks (invisible Unicode, text watermarks, C2PA/EXIF/XMP) | Upstream [guillaumemeyer/watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) v0.7.0, pinned to commit `43f0c34` (11 Dec 2026) |
 | `watch` | Watch a video from a URL or a local file: frames plus transcript, or Gemini | Upstream [bradautomates/claude-video](https://github.com/bradautomates/claude-video) v0.3.2, pinned to commit `03ceb42` (25 Sep 2026) |
@@ -16,31 +16,34 @@ skill), remove that copy first. Otherwise Claude loads two copies of the same sk
 
 **Claude desktop app (Code / Cowork):** open **Plugins** in the sidebar (or **Customize → Plugins** on
 the older layout). Choose **Add → Add marketplace** (some builds say **Add from a repository**), enter
-`definitelyme/brendan-plugins`, and sync. Then install **Video Use**, **Agent Reach**, or both.
+`definitelyme/brendan-plugins`, and sync. Then install the plugins you want.
 
 **Claude Code CLI:**
 ```bash
 claude plugin marketplace add definitelyme/brendan-plugins
-claude plugin install video-use@brendan-plugins
-claude plugin install agent-reach@brendan-plugins
+claude plugin install video-use@brendan-plugins   # same for agent-reach, watermarks-remover, watch
 ```
 
 ---
 
 ## video-use
 
-**Why the wrapper is needed.** Upstream has a `SKILL.md` at the top level but no
-`marketplace.json`, and upstream closed PR #66, which would have added one. The entry sets
-`"strict": false` and `"skills": ["./"]`. Without that key, only the vendored `manim-video` skill
-loads and the main `video-use` skill is silently skipped.
+**Why it's copied here.** Upstream has no plugin manifest, and upstream closed PR #66, which would
+have added one. Its main `SKILL.md` is at the top level, with a second skill nested inside it. Claude
+web and desktop don't document how they handle that layout, so this copy uses the standard plugin
+layout instead (`plugins/video-use/skills/video-use/`). One upstream change was needed:
+claude.ai rejects a nested `SKILL.md`, so the bundled manim guide is renamed `skills/manim-video/GUIDE.md`,
+and the two lines in `SKILL.md` that point to it are updated. As a result, Manim is read on demand
+rather than offered as a separate skill.
 
 **Mac setup:**
 - `brew install ffmpeg uv` (add `yt-dlp` if you want to pull footage from URLs).
 - Put `{"env": {"ELEVENLABS_API_KEY": "sk_..."}}` in `~/.claude/settings.json`.
 - Don't keep the key in a `.env` inside the plugin folder. That folder is replaced on every update.
 
-**Update:** change `source.sha` in `.claude-plugin/marketplace.json` to a commit you've reviewed, push,
-then click **Update** on the marketplace.
+**Update:** copy the new upstream files (`SKILL.md`, `helpers/`, `skills/manim-video/`) into
+`plugins/video-use/skills/video-use/`. Redo the `GUIDE.md` rename, push, then click **Update** on the
+marketplace.
 
 ---
 

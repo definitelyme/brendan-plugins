@@ -1,39 +1,16 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "brendan-plugins",
-  "description": "Brendan Ejike's personal plugin marketplace: video-use, agent-reach, watermarks-remover and watch (claude-video).",
+  "description": "Brendan Ejike's personal plugin marketplace: video-use and agent-reach (vendored, MIT), watermarks-remover and watch (pinned upstream).",
   "owner": {
     "name": "Brendan Ejike"
   },
   "plugins": [
     {
       "name": "video-use",
-      "displayName": "Video Use",
+      "source": "./plugins/video-use",
       "description": "Edit raw footage by conversation: word-level ElevenLabs Scribe transcripts, filler/dead-air cuts, colour grade, burned subtitles, animated overlays, ffmpeg render with a self-eval loop. Needs ffmpeg and an ELEVENLABS_API_KEY. Includes the manim-video skill.",
-      "author": {
-        "name": "Browser Use"
-      },
-      "homepage": "https://github.com/browser-use/video-use",
-      "repository": "https://github.com/browser-use/video-use",
-      "license": "MIT",
-      "category": "video",
-      "keywords": [
-        "video",
-        "editing",
-        "ffmpeg",
-        "subtitles",
-        "elevenlabs",
-        "manim"
-      ],
-      "source": {
-        "source": "github",
-        "repo": "browser-use/video-use",
-        "sha": "43cfc566833548093455c9d4a46bd69913b7e552"
-      },
-      "strict": false,
-      "skills": [
-        "./"
-      ]
+      "category": "video"
     },
     {
       "name": "agent-reach",

@@ -1,0 +1,20 @@
+{
+  "name": "video-use",
+  "displayName": "Video Use",
+  "description": "Edit raw footage by conversation: word-level ElevenLabs Scribe transcripts, filler/dead-air cuts, colour grade, burned subtitles, animated overlays, ffmpeg render with a self-eval loop. Needs ffmpeg and an ELEVENLABS_API_KEY. Includes the manim-video skill.",
+  "author": {
+    "name": "Browser Use",
+    "url": "https://github.com/browser-use"
+  },
+  "homepage": "https://github.com/browser-use/video-use",
+  "repository": "https://github.com/browser-use/video-use",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "editing",
+    "ffmpeg",
+    "subtitles",
+    "elevenlabs",
+    "manim"
+  ]
+}
